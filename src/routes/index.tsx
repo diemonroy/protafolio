@@ -1,26 +1,38 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { I18nProvider } from "@/lib/i18n";
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/Hero";
+import { Projects } from "@/components/Projects";
+import { About } from "@/components/About";
+import { HowIWork } from "@/components/HowIWork";
+import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "Valentina Hernández — Product Designer · UX/UI" },
+      { name: "description", content: "Diseño productos que las personas comprenden, adoptan y quieren usar. Portafolio de Valentina Hernández, diseñadora de producto UX/UI." },
+      { property: "og:title", content: "Valentina Hernández — Product Designer" },
+      { property: "og:description", content: "Portafolio de diseño de producto UX/UI." },
+      { property: "og:type", content: "website" },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
-
 function Index() {
-  return <PlaceholderIndex />;
+  return (
+    <I18nProvider>
+      <div className="min-h-screen relative">
+        <Navbar />
+        <main>
+          <Hero />
+          <Projects />
+          <About />
+          <HowIWork />
+        </main>
+        <Footer />
+      </div>
+    </I18nProvider>
+  );
 }
