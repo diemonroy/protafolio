@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
 export type Lang = "es" | "en";
-
 type Dict = Record<string, any>;
 
 const dict: Record<Lang, Dict> = {
@@ -10,15 +9,18 @@ const dict: Record<Lang, Dict> = {
     hero: {
       role: "Diseñadora de producto · UX/UI",
       name: "Valentina Hernández",
-      tagline: "Diseño productos que las personas comprenden, adoptan y quieren usar.",
+      taglinePrefix: "Diseño productos que las personas",
+      taglineWords: ["comprenden.", "adoptan.", "quieren usar."],
       primary: "Ver proyectos",
       secondary: "Descargar CV",
+      scroll: "Scroll",
     },
+    quote: { text: "Menos ruido. Más intención." },
     projects: {
       eyebrow: "Proyectos seleccionados",
       title: "Trabajo reciente",
       desc: "Una muestra de productos en los que he trabajado, con foco en investigación, sistema y resultado.",
-      more: "Ver más",
+      more: "Ver caso",
       items: [
         { cat: "Fintech · UX", title: "Onboarding bancario", desc: "Rediseño del flujo de alta para reducir la fricción en los primeros 60 segundos." },
         { cat: "SaaS · UI System", title: "Design system B2B", desc: "Sistema escalable que unificó 4 productos y aceleró el delivery." },
@@ -26,8 +28,9 @@ const dict: Record<Lang, Dict> = {
         { cat: "Healthtech · UX/UI", title: "Plataforma de pacientes", desc: "Experiencia clara y empática para gestionar tratamientos médicos." },
       ],
       overlay: {
-        summary: "Resumen", challenge: "Reto", role: "Mi rol", process: "Proceso", result: "Resultado",
         close: "Cerrar",
+        summaryLabel: "Resumen",
+        challenge: "Reto", role: "Mi rol", result: "Resultado", process: "Proceso",
         body: {
           summary: "Producto digital que necesitaba reducir la fricción de uso y mejorar la conversión sin perder identidad de marca.",
           challenge: "Los usuarios abandonaban el flujo en pasos críticos. La marca pedía elegancia; el negocio pedía velocidad.",
@@ -79,15 +82,18 @@ const dict: Record<Lang, Dict> = {
     hero: {
       role: "Product Designer · UX/UI",
       name: "Valentina Hernández",
-      tagline: "I design products people understand, adopt, and actually use.",
+      taglinePrefix: "I design products people",
+      taglineWords: ["understand.", "adopt.", "actually use."],
       primary: "See projects",
       secondary: "Download CV",
+      scroll: "Scroll",
     },
+    quote: { text: "Less noise. More intention." },
     projects: {
       eyebrow: "Selected work",
       title: "Recent projects",
       desc: "A sample of products I've worked on, with focus on research, system and outcome.",
-      more: "See more",
+      more: "See case",
       items: [
         { cat: "Fintech · UX", title: "Banking onboarding", desc: "Sign-up flow redesign to reduce friction in the first 60 seconds." },
         { cat: "SaaS · UI System", title: "B2B design system", desc: "Scalable system that unified 4 products and accelerated delivery." },
@@ -95,8 +101,9 @@ const dict: Record<Lang, Dict> = {
         { cat: "Healthtech · UX/UI", title: "Patient platform", desc: "Clear and empathic experience to manage medical treatments." },
       ],
       overlay: {
-        summary: "Summary", challenge: "Challenge", role: "My role", process: "Process", result: "Result",
         close: "Close",
+        summaryLabel: "Summary",
+        challenge: "Challenge", role: "My role", result: "Result", process: "Process",
         body: {
           summary: "A digital product that needed to reduce friction and improve conversion without losing brand identity.",
           challenge: "Users dropped off at critical steps. The brand asked for elegance; the business asked for speed.",
