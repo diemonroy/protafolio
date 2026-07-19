@@ -47,7 +47,7 @@ export function HowIWork() {
         }}
         aria-hidden
       />
-      <div className="container mx-auto px-6 relative">
+      <div className="container mx-auto relative">
         <div className="max-w-2xl mb-14">
           <p className="text-soft-dark text-body-sm uppercase tracking-[0.2em] mb-4">
             {t.how.eyebrow}
