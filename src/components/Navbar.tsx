@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
 import logo from "@/assets/logo.png";
 
-const DARK_SECTIONS = new Set(["home", "quote", "contact"]);
+const DARK_SECTIONS = new Set(["home", "projects", "quote", "about", "how", "contact"]);
 const sections = ["home", "projects", "quote", "about", "how", "contact"] as const;
 
 export function Navbar() {
