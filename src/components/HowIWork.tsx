@@ -38,7 +38,7 @@ function OrganicGlow({ color }: { color: string }) {
 export function HowIWork() {
   const { t } = useI18n();
   return (
-    <section id="how" className="section-dark relative py-24 md:py-32 overflow-hidden">
+    <section id="how" className="section-dark section-pad relative overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -47,7 +47,7 @@ export function HowIWork() {
         }}
         aria-hidden
       />
-      <div className="container mx-auto px-6 relative">
+      <div className="container mx-auto relative">
         <div className="max-w-2xl mb-14">
           <p className="text-soft-dark text-body-sm uppercase tracking-[0.2em] mb-4">
             {t.how.eyebrow}

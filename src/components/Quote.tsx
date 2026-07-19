@@ -4,7 +4,7 @@ import { useI18n } from "@/lib/i18n";
 export function Quote() {
   const { t } = useI18n();
   return (
-    <section id="quote" className="section-dark relative py-28 md:py-40 overflow-hidden">
+    <section id="quote" className="section-dark section-pad relative overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{ background: "radial-gradient(circle at 50% 50%, rgba(118,121,238,0.10), transparent 60%)" }}
