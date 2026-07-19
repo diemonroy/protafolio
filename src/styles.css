@@ -121,17 +121,52 @@
   }
   .bg-gradient-brand { background: var(--gradient-brand); }
 
-  /* Section themes */
+  /* Section themes — unified dark background across the site */
   .section-dark {
     background: var(--bg-dark);
     color: var(--text-on-dark);
   }
   .section-light {
-    background: var(--bg-light);
+    background: transparent;
     color: var(--text-on-light);
   }
   .text-soft-dark { color: var(--text-on-dark-soft); }
   .text-soft-light { color: var(--text-on-light-soft); }
+
+  /* Uniform section padding: 60px vertical · 74px horizontal (responsive floor) */
+  .section-pad {
+    padding: 60px 24px;
+  }
+  @media (min-width: 768px) {
+    .section-pad { padding: 60px 74px; }
+  }
+
+  /* Floating light panel used inside dark sections (Projects · About) */
+  .panel-light {
+    background: var(--bg-light);
+    color: var(--text-on-light);
+    width: 100%;
+    max-width: 1850px;
+    border-radius: 70px;
+    padding: 56px 32px;
+  }
+  @media (min-width: 768px) {
+    .panel-light { padding: 80px 72px; }
+  }
+  @media (min-width: 1280px) {
+    .panel-light { padding: 96px 96px; }
+  }
+  @media (max-width: 640px) {
+    .panel-light { border-radius: 36px; }
+  }
+
+  /* Project card: cover image on top, white bottom */
+  .card-project {
+    background: #FFFFFF;
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 28px;
+    overflow: hidden;
+  }
 
   /* Glass — dark contexts only */
   .glass-dark {
