@@ -20,7 +20,7 @@ const dict: Record<Lang, Dict> = {
       eyebrow: "Proyectos seleccionados",
       title: "Trabajo reciente",
       desc: "Una muestra de productos en los que he trabajado, con foco en investigación, sistema y resultado.",
-      more: "Ver caso",
+      more: "Ver proyecto",
       items: [
         { cat: "Fintech · UX", title: "Onboarding bancario", desc: "Rediseño del flujo de alta para reducir la fricción en los primeros 60 segundos." },
         { cat: "SaaS · UI System", title: "Design system B2B", desc: "Sistema escalable que unificó 4 productos y aceleró el delivery." },
@@ -47,17 +47,76 @@ const dict: Record<Lang, Dict> = {
       p2: "He colaborado con startups y empresas en Latinoamérica y Europa diseñando productos que las personas usan a diario.",
       tabs: {
         exp: "Experiencia", edu: "Estudios", skills: "Habilidades", tools: "Herramientas",
+        labels: { responsibilities: "Responsabilidades", achievements: "Logros", tools: "Tecnologías", extra: "Información adicional" },
         expItems: [
-          { role: "Senior Product Designer", company: "Producto · 2023 — hoy", desc: "Liderazgo de diseño para producto B2B." },
-          { role: "Product Designer", company: "Fintech · 2021 — 2023", desc: "Diseño end-to-end y design system." },
-          { role: "UX/UI Designer", company: "Agencia · 2019 — 2021", desc: "Productos para clientes en LATAM y EU." },
+          {
+            role: "Diseñadora UX/UI",
+            company: "Freelance",
+            period: "May 2026 — Jun 2026",
+            responsibilities: [
+              "Definí la arquitectura de información y los flujos del MVP.",
+              "Diseñé wireframes, prototipos y mockups en Figma, aplicando y escalando el design system.",
+              "Validé soluciones junto a equipos de negocio, UX y desarrollo para asegurar su viabilidad técnica antes del handoff.",
+            ],
+            achievements: [],
+            tools: ["Figma"],
+            extra: "",
+          },
+          {
+            role: "Diseñadora UX/UI",
+            company: "Grupo Digital Bank",
+            period: "Nov 2024 — Feb 2026",
+            responsibilities: [
+              "Definí journeys y flujos de interacción end-to-end, para productos fintech web y mobile, priorizando claridad y eficiencia.",
+              "Conduje investigación y testeo con usuarios para validar e iterar.",
+              "Diseñé prototipos hi-fi alineados a necesidades de negocio y usuario.",
+              "Creé design systems consistentes con la identidad de marca del cliente.",
+              "Colaboré con equipos multidisciplinarios en entornos Agile.",
+            ],
+            achievements: [],
+            tools: ["Figma", "Maze", "Jira", "Miro"],
+            extra: "",
+          },
+          {
+            role: "Diseñadora UX/UI",
+            company: "Grupo Fesa S.A",
+            period: "Oct 2024 — Dic 2024",
+            responsibilities: [
+              "Definí arquitectura de información de módulos faltantes.",
+              "Diseñé flujos y prototipos aplicando y escalando el design system.",
+              "Coordiné con stakeholders y desarrollo para asegurar viabilidad técnica antes del handoff.",
+            ],
+            achievements: [],
+            tools: ["Figma"],
+            extra: "",
+          },
+          {
+            role: "Diseñadora",
+            company: "Banco de Bogotá",
+            period: "Ago 2023 — Ago 2024",
+            responsibilities: [
+              "Rediseñé flujos para mejorar la eficiencia en procesos operativos.",
+              "Optimicé interfaces existentes a partir de principios de usabilidad y feedback de usuarios.",
+              "Gestioné las comunicaciones y rediseño de la plataforma web interna.",
+            ],
+            achievements: [],
+            tools: ["Figma", "Adobe XD"],
+            extra: "",
+          },
         ],
         eduItems: [
-          { role: "Máster en UX Research", company: "2022", desc: "" },
-          { role: "Diseño de producto digital", company: "2018", desc: "" },
+          { role: "Certificado Google UX Design", company: "Google", period: "2025", desc: "" },
+          { role: "Profesional Diseño Industrial", company: "Universidad Nacional de Colombia", period: "2025", desc: "" },
         ],
-        skillItems: ["Investigación de usuario", "Arquitectura de información", "Sistemas de diseño", "Prototipado", "Estrategia de producto", "Accesibilidad"],
-        toolItems: ["Figma", "FigJam", "Notion", "Maze", "Linear", "Webflow"],
+        skillItems: [
+          "Definición de producto", "Análisis de datos", "Investigación UX", "Arquitectura de información",
+          "UX flows", "Wireframes", "Prototipado hi-fi", "Design Systems", "Testeos de usabilidad"
+        ],
+        toolItems: [
+          "Figma", "Sketch", "Adobe XD", "Photoshop", "Illustrator", "InDesign",
+          "Maze", "Jira", "Miro", "Hotjar",
+          "Lovable", "Gemini", "ChatGPT", "Antigravity", "Claude"
+        ],
       }
     },
     how: {
@@ -73,7 +132,9 @@ const dict: Record<Lang, Dict> = {
       title: "¿Tienes un proyecto en mente?",
       titleAccent: "Hablemos.",
       sub: "Disponible para proyectos freelance y posiciones remotas.",
-      email: "Email", linkedin: "LinkedIn", phone: "Teléfono",
+      email: "vahernandezb.es@gmail.com",
+      linkedin: "LinkedIn",
+      phone: "+34 641 11 44 81",
       rights: "Todos los derechos reservados.",
     }
   },
@@ -93,7 +154,7 @@ const dict: Record<Lang, Dict> = {
       eyebrow: "Selected work",
       title: "Recent projects",
       desc: "A sample of products I've worked on, with focus on research, system and outcome.",
-      more: "See case",
+      more: "See project",
       items: [
         { cat: "Fintech · UX", title: "Banking onboarding", desc: "Sign-up flow redesign to reduce friction in the first 60 seconds." },
         { cat: "SaaS · UI System", title: "B2B design system", desc: "Scalable system that unified 4 products and accelerated delivery." },
@@ -120,17 +181,76 @@ const dict: Record<Lang, Dict> = {
       p2: "I've collaborated with startups and companies in Latin America and Europe, designing products people use every day.",
       tabs: {
         exp: "Experience", edu: "Education", skills: "Skills", tools: "Tools",
+        labels: { responsibilities: "Responsibilities", achievements: "Achievements", tools: "Tools", extra: "Additional info" },
         expItems: [
-          { role: "Senior Product Designer", company: "Product · 2023 — today", desc: "Design leadership for B2B product." },
-          { role: "Product Designer", company: "Fintech · 2021 — 2023", desc: "End-to-end design and design system." },
-          { role: "UX/UI Designer", company: "Agency · 2019 — 2021", desc: "Products for clients in LATAM and EU." },
+          {
+            role: "UX/UI Designer",
+            company: "Freelance",
+            period: "May 2026 — Jun 2026",
+            responsibilities: [
+              "Defined information architecture and end-to-end user flows for a fintech MVP.",
+              "Designed wireframes, interactive prototypes, and high-fidelity interfaces in Figma using a scalable design system.",
+              "Worked closely with stakeholders and engineers to ensure design feasibility and a smooth development handoff.",
+            ],
+            achievements: [],
+            tools: ["Figma"],
+            extra: "",
+          },
+          {
+            role: "UX/UI Designer",
+            company: "Grupo Digital Bank",
+            period: "Nov 2024 — Feb 2026",
+            responsibilities: [
+              "Defined end-to-end interaction journeys and flows for fintech web and mobile products, prioritising clarity and efficiency at every user decision point.",
+              "Conducted user research and testing to validate and iterate.",
+              "Designed hi-fi prototypes aligned to business and user needs.",
+              "Created consistent design systems aligned with the client's brand identity.",
+              "Collaborated with cross-functional teams in Agile environments.",
+            ],
+            achievements: [],
+            tools: ["Figma", "Maze", "Jira", "Miro"],
+            extra: "",
+          },
+          {
+            role: "UX/UI Designer",
+            company: "Grupo Fesa S.A",
+            period: "Oct 2024 — Dec 2024",
+            responsibilities: [
+              "Defined the information architecture of missing modules.",
+              "Designed flows and prototypes applying and scaling the design system.",
+              "Coordinated with stakeholders and development to ensure technical feasibility before handoff.",
+            ],
+            achievements: [],
+            tools: ["Figma"],
+            extra: "",
+          },
+          {
+            role: "Designer",
+            company: "Banco de Bogotá",
+            period: "Aug 2023 — Aug 2024",
+            responsibilities: [
+              "Redesigned flows to improve efficiency in operational processes.",
+              "Optimised existing interfaces based on usability principles and user feedback.",
+              "Managed communications and redesign of the internal web platform.",
+            ],
+            achievements: [],
+            tools: ["Figma", "Adobe XD"],
+            extra: "",
+          },
         ],
         eduItems: [
-          { role: "MA in UX Research", company: "2022", desc: "" },
-          { role: "Digital product design", company: "2018", desc: "" },
+          { role: "Google UX Design Certificate", company: "Google", period: "2025", desc: "" },
+          { role: "B.Sc. Industrial Design", company: "Universidad Nacional de Colombia", period: "2025", desc: "" },
         ],
-        skillItems: ["User research", "Information architecture", "Design systems", "Prototyping", "Product strategy", "Accessibility"],
-        toolItems: ["Figma", "FigJam", "Notion", "Maze", "Linear", "Webflow"],
+        skillItems: [
+          "Product definition", "Data analysis", "UX research", "Information architecture",
+          "UX flows", "Wireframes", "Hi-fi prototyping", "Design Systems", "Usability testing"
+        ],
+        toolItems: [
+          "Figma", "Sketch", "Adobe XD", "Photoshop", "Illustrator", "InDesign",
+          "Maze", "Jira", "Miro", "Hotjar",
+          "Lovable", "Gemini", "ChatGPT", "Antigravity", "Claude"
+        ],
       }
     },
     how: {
@@ -146,7 +266,9 @@ const dict: Record<Lang, Dict> = {
       title: "Got a project in mind?",
       titleAccent: "Let's talk.",
       sub: "Available for freelance projects and remote positions.",
-      email: "Email", linkedin: "LinkedIn", phone: "Phone",
+      email: "vahernandezb.es@gmail.com",
+      linkedin: "LinkedIn",
+      phone: "+34 641 11 44 81",
       rights: "All rights reserved.",
     }
   }
