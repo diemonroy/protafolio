@@ -319,7 +319,9 @@
 .animate-float { animation: float 6s ease-in-out infinite; }
 
 @keyframes scrollHint {
-  0%, 100% { opacity: 0.4; transform: translateY(0); }
-  50% { opacity: 0.75; transform: translateY(4px); }
+  0%, 100% { opacity: 0.5; transform: translateY(0); }
+  50% { opacity: 0.9; transform: translateY(6px); }
 }
 .animate-scroll-hint { animation: scrollHint 2s ease-in-out infinite; }
+.animate-scroll-float { animation: scrollHint 2.4s ease-in-out infinite; }
+
