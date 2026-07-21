@@ -30,18 +30,18 @@ export function Hero() {
         >
           <p
             className="text-soft-dark uppercase tracking-[0.2em] mb-6"
-            style={{ fontSize: "clamp(16px, 1.6vw, 26px)", fontWeight: 400 }}
+            style={{ fontSize: 18, fontWeight: 400 }}
           >
             {t.hero.role}
           </p>
-          <h1 className="mb-8" style={{ fontSize: "clamp(64px, 10vw, 140px)", lineHeight: 1.05 }}>
+          <h1 className="mb-8" style={{ fontSize: "clamp(48px, 8vw, 90px)", lineHeight: 1.05 }}>
             <span className="font-serif block">{t.hero.name}</span>
           </h1>
 
           {/* Animated tagline — only the last word changes */}
           <p
             className="text-soft-dark max-w-xl mb-4"
-            style={{ fontSize: "clamp(20px, 2.4vw, 33px)", lineHeight: 1.4, fontWeight: 400 }}
+            style={{ fontSize: 21, lineHeight: 1.4, fontWeight: 400 }}
           >
             {t.hero.taglinePrefix}{" "}
             <span className="relative inline-block align-baseline min-w-[8ch]">
