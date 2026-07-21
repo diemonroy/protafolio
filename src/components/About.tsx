@@ -64,26 +64,6 @@ function ExperienceAccordion({ items, labels }: { items: ExpItem[]; labels: any 
                     {it.achievements && it.achievements.length > 0 && (
                       <Section title={labels.achievements} items={it.achievements} />
                     )}
-                    {it.tools && it.tools.length > 0 && (
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.14em] text-soft-light mb-2">{labels.tools}</p>
-                        <div className="flex flex-wrap gap-2">
-                          {it.tools.map((tool) => (
-                            <span
-                              key={tool}
-                              className="px-3 py-1 rounded-full text-xs"
-                              style={{ background: "rgba(118,121,238,0.10)", border: "1px solid rgba(118,121,238,0.16)", color: "#4B4CB8" }}
-                            >{tool}</span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    {it.extra && (
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.14em] text-soft-light mb-2">{labels.extra}</p>
-                        <p className="text-soft-light text-body-sm leading-relaxed">{it.extra}</p>
-                      </div>
-                    )}
                   </div>
                 </motion.div>
               )}

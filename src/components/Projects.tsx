@@ -1,24 +1,55 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, X, Target, User, Sparkles } from "lucide-react";
+import coverSuperapp from "@/assets/cover-superapp.png.asset.json";
+import coverAthena from "@/assets/cover-athena.jpeg.asset.json";
+import coverDrimtim from "@/assets/cover-drimtim.png.asset.json";
+import coverCubo from "@/assets/cover-cubo.png.asset.json";
 
-const covers = [
-  "linear-gradient(135deg, #7679EE 0%, #4B3E9E 60%, #1E1740 100%)",
-  "linear-gradient(135deg, #A3C4E8 0%, #5F73A8 55%, #1B2340 100%)",
-  "linear-gradient(135deg, #EFD9C4 0%, #C68F6A 55%, #4A2A1F 100%)",
-  "linear-gradient(135deg, #C7EFE3 0%, #6DAF9E 55%, #1F3B36 100%)",
-];
+const covers: Record<string, string> = {
+  superapp: coverSuperapp.url,
+  athena: coverAthena.url,
+  drimtim: coverDrimtim.url,
+  cubo: coverCubo.url,
+};
+
+type ProjectItem = {
+  key: string;
+  size: "large" | "medium";
+  cat: string;
+  title: string;
+  desc: string;
+  challenge: string;
+  role: string[];
+  outcome: string;
+};
 
 export function Projects() {
   const { t } = useI18n();
   const [open, setOpen] = useState<number | null>(null);
-  const items = t.projects.items as Array<{ cat: string; title: string; desc: string }>;
+  const items = t.projects.items as ProjectItem[];
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const asideRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (open === null) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "Tab" && asideRef.current) {
+        const focusable = asideRef.current.querySelectorAll<HTMLElement>(
+          'a, button, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      }
+    };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     closeBtnRef.current?.focus();
@@ -29,12 +60,7 @@ export function Projects() {
   }, [open]);
 
   const ovr = t.projects.overlay;
-  const blocks = open !== null ? [
-    { label: ovr.role, content: ovr.body.role },
-    { label: ovr.challenge, content: ovr.body.challenge },
-    { label: ovr.process, content: ovr.body.process },
-    { label: ovr.result, content: ovr.body.result },
-  ] : [];
+  const current = open !== null ? items[open] : null;
 
   return (
     <section id="projects" className="section-dark section-pad">
@@ -45,23 +71,27 @@ export function Projects() {
           <p className="text-soft-light text-body-lg">{t.projects.desc}</p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {items.map((p, i) => (
             <motion.button
-              key={i}
+              key={p.key}
               onClick={() => setOpen(i)}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="group text-left card-project overflow-hidden flex flex-col transition hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(118,121,238,0.16)]"
+              className={`group text-left card-project overflow-hidden flex flex-col transition hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(118,121,238,0.16)] ${p.size === "large" ? "md:col-span-2" : "md:col-span-1"}`}
+              style={{ borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomLeftRadius: 24, borderBottomRightRadius: 24 }}
             >
-              {/* Top cover */}
-              <div
-                className="w-full aspect-[16/10]"
-                style={{ background: covers[i % covers.length] }}
-                aria-hidden
-              />
+              {/* Top cover image */}
+              <div className={`w-full overflow-hidden ${p.size === "large" ? "aspect-[21/9]" : "aspect-[16/10]"}`}>
+                <img
+                  src={covers[p.key]}
+                  alt={p.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                  loading="lazy"
+                />
+              </div>
               {/* White bottom */}
               <div className="bg-white p-7 md:p-8 flex flex-col gap-4 flex-1">
                 <div className="flex flex-wrap gap-2">
@@ -87,7 +117,7 @@ export function Projects() {
       </div>
 
       <AnimatePresence>
-        {open !== null && (
+        {open !== null && current && (
           <motion.div
             className="fixed inset-0 z-[60] flex justify-end"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -97,10 +127,13 @@ export function Projects() {
           >
             <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
             <motion.aside
-              initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
+              ref={asideRef}
+              initial={{ x: 24, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: 24, opacity: 0 }}
               transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative h-full w-full md:max-w-[820px] overflow-y-auto"
+              className="relative h-full w-full md:max-w-[860px] overflow-y-auto"
               style={{ background: "#F7F7FD", color: "var(--text-on-light)" }}
             >
               <div className="p-8 md:p-12">
@@ -117,43 +150,68 @@ export function Projects() {
 
                 {/* Banner visual */}
                 <div
-                  className="rounded-[20px] mb-8 overflow-hidden"
-                  style={{ height: 280, background: covers[open % covers.length] }}
-                  aria-hidden
-                />
-
-                <p className="text-xs uppercase tracking-[0.2em] text-soft-light mb-3">{items[open].cat}</p>
-                <h3 className="font-serif text-4xl md:text-5xl mb-5 leading-tight">{items[open].title}</h3>
-
-                <div className="mb-8">
-                  <p className="text-xs uppercase tracking-[0.2em] text-soft-light mb-2">{ovr.summaryLabel}</p>
-                  <p className="text-base md:text-[17px] leading-relaxed">{ovr.body.summary}</p>
+                  className="overlay-banner mb-8 overflow-hidden"
+                  style={{ width: "100%", height: 320, borderRadius: 24 }}
+                >
+                  <img src={covers[current.key]} alt={current.title} className="w-full h-full object-cover" />
                 </div>
 
-                {/* Vertical stack: Rol → Reto → Proceso → Resultado */}
+                <p className="text-xs uppercase tracking-[0.2em] text-soft-light mb-3" style={{ letterSpacing: "0.2em", fontSize: 12 }}>{current.cat}</p>
+                <h3 className="font-serif text-4xl md:text-5xl mb-5 leading-tight">{current.title}</h3>
+                <p className="text-base md:text-[17px] leading-relaxed mb-8 text-soft-light" style={{ maxWidth: "62ch" }}>{current.desc}</p>
+
+                {/* Grid: Challenge · My role */}
                 <motion.div
-                  className="flex flex-col gap-4"
+                  className="grid grid-cols-1 md:grid-cols-2 gap-5"
                   initial="hidden"
                   animate="show"
                   variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } }}
                 >
-                  {blocks.map((b) => (
-                    <motion.div
-                      key={b.label}
-                      variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
-                      transition={{ duration: 0.3 }}
-                      className="card-mauve p-6"
-                    >
-                      <p
-                        className="mb-3 font-semibold"
-                        style={{ fontSize: 13, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(0,0,0,0.7)" }}
-                      >
-                        {b.label}
-                      </p>
-                      <p className="text-[15px] md:text-base leading-relaxed text-soft-light">{b.content}</p>
-                    </motion.div>
-                  ))}
+                  <motion.div
+                    variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
+                    transition={{ duration: 0.35 }}
+                    className="overlay-card"
+                  >
+                    <div className="flex items-center gap-2 mb-3">
+                      <Target size={16} strokeWidth={1.5} style={{ color: "#4B4CB8" }} />
+                      <p className="font-semibold" style={{ fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(0,0,0,0.7)" }}>{ovr.challenge}</p>
+                    </div>
+                    <p className="text-[15px] md:text-base leading-relaxed text-soft-light">{current.challenge}</p>
+                  </motion.div>
+                  <motion.div
+                    variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
+                    transition={{ duration: 0.35 }}
+                    className="overlay-card"
+                  >
+                    <div className="flex items-center gap-2 mb-3">
+                      <User size={16} strokeWidth={1.5} style={{ color: "#4B4CB8" }} />
+                      <p className="font-semibold" style={{ fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(0,0,0,0.7)" }}>{ovr.role}</p>
+                    </div>
+                    <ul className="list-disc pl-5 space-y-1.5 text-[15px] leading-relaxed text-soft-light">
+                      {current.role.map((r, i) => <li key={i}>{r}</li>)}
+                    </ul>
+                  </motion.div>
                 </motion.div>
+
+                {/* Outcome highlight */}
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.25 }}
+                  className="overlay-outcome"
+                >
+                  <div className="flex items-center gap-2 mb-3">
+                    <Sparkles size={16} strokeWidth={1.5} style={{ color: "#4B4CB8" }} />
+                    <p className="font-semibold" style={{ fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(0,0,0,0.7)" }}>{ovr.outcome}</p>
+                  </div>
+                  <p className="text-[15px] md:text-[17px] leading-relaxed">{current.outcome}</p>
+                </motion.div>
+
+                {/* Confidentiality note */}
+                <div className="mt-10 pt-6 border-t border-black/10">
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-soft-light mb-2">{ovr.confidentialityLabel}</p>
+                  <p className="text-xs md:text-sm leading-relaxed text-soft-light">{ovr.confidentiality}</p>
+                </div>
               </div>
             </motion.aside>
           </motion.div>
