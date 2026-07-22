@@ -71,8 +71,10 @@ export function Projects() {
           <p className="text-soft-light text-body-lg">{t.projects.desc}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {items.map((p, i) => (
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 md:gap-8 auto-rows-fr">
+          {items.map((p, i) => {
+            const spans = ["md:col-span-3", "md:col-span-2", "md:col-span-2", "md:col-span-3"];
+            return (
             <motion.button
               key={p.key}
               onClick={() => setOpen(i)}
@@ -80,11 +82,11 @@ export function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className={`group text-left card-project overflow-hidden flex flex-col transition hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(118,121,238,0.16)] ${p.size === "large" ? "md:col-span-2" : "md:col-span-1"}`}
+              className={`group text-left card-project overflow-hidden flex flex-col h-full transition hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(118,121,238,0.16)] ${spans[i] ?? "md:col-span-2"}`}
               style={{ borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomLeftRadius: 24, borderBottomRightRadius: 24 }}
             >
               {/* Top cover image */}
-              <div className={`w-full overflow-hidden ${p.size === "large" ? "aspect-[21/9]" : "aspect-[16/10]"}`}>
+              <div className="w-full overflow-hidden aspect-[16/10]">
                 <img
                   src={covers[p.key]}
                   alt={p.title}
@@ -112,7 +114,8 @@ export function Projects() {
                 </span>
               </div>
             </motion.button>
-          ))}
+            );
+          })}
         </div>
       </div>
 
