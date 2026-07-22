@@ -154,7 +154,7 @@ export function Projects() {
                 {/* Banner visual */}
                 <div
                   className="overlay-banner mb-8 overflow-hidden"
-                  style={{ width: "100%", height: 320, borderRadius: 24 }}
+                  style={{ width: "100%", height: 320, borderRadius: 24, border: "1px solid rgba(255,255,255,0.12)" }}
                 >
                   <img src={covers[current.key]} alt={current.title} className="w-full h-full object-cover" />
                 </div>
