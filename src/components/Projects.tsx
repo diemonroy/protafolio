@@ -83,7 +83,7 @@ export function Projects() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
               className={`group text-left card-project overflow-hidden flex flex-col h-full transition hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(118,121,238,0.16)] ${spans[i] ?? "md:col-span-2"}`}
-              style={{ borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomLeftRadius: 24, borderBottomRightRadius: 24 }}
+              style={{ borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomLeftRadius: 24, borderBottomRightRadius: 24, border: "1px solid rgba(255,255,255,0.12)" }}
             >
               {/* Top cover image */}
               <div className="w-full overflow-hidden aspect-[16/10]">
