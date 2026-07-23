@@ -93,8 +93,9 @@ const dict: Record<Lang, Dict> = {
     about: {
       eyebrow: "Sobre mí",
       title: "Diseño con intención.",
-      p1: "Soy diseñadora de producto con foco en investigación, sistemas de diseño y experiencias claras. Trabajo cerca del negocio y del equipo de ingeniería para que cada decisión tenga sentido.",
-      p2: "He colaborado con startups y empresas en Latinoamérica y Europa diseñando productos que las personas usan a diario.",
+      p1: "Soy diseñadora de producto con enfoque en UX/UI. Antes de diseñar, necesito entender el problema, el contexto y a quién afecta realmente.",
+      p2: "Trabajo en la intersección entre investigación, arquitectura e interacción para construir productos con una propuesta de valor clara, funcionales y pensados para su contexto real de uso. Me interesa diseñar experiencias que reduzcan complejidad, faciliten la toma de decisiones y generen valor tanto para el usuario como para el negocio.",
+      p3: "Tengo experiencia colaborando con equipos multidisciplinarios en productos digitales B2B y B2C, participando desde research y definición de flujos hasta prototipado, sistemas de diseño y validación con usuarios. Disfruto trabajar de forma colaborativa, iterar rápido y convertir problemas complejos en soluciones utilizables, escalables y visualmente coherentes.",
       tabs: {
         exp: "Experiencia", edu: "Estudios", skills: "Habilidades", tools: "Herramientas",
         labels: { responsibilities: "Responsabilidades", achievements: "Logros", tools: "Tecnologías", extra: "Información adicional" },
@@ -265,8 +266,9 @@ const dict: Record<Lang, Dict> = {
     about: {
       eyebrow: "About",
       title: "Design with intention.",
-      p1: "I'm a product designer focused on research, design systems and clear experiences. I work close to the business and engineering team so every decision makes sense.",
-      p2: "I've collaborated with startups and companies in Latin America and Europe, designing products people use every day.",
+      p1: "I'm a product designer focused on UX/UI. Before designing, I take the time to understand the problem, the context, and the people affected.",
+      p2: "I work at the intersection of research, structure, and interaction to build products with clear value, functional products designed for real-world use. I'm especially interested in reducing complexity, improving decision-making, and creating experiences that generate value for both users and businesses.",
+      p3: "I've collaborated with cross-functional teams across B2B and B2C digital products, contributing from research and user flows to prototyping, design systems, and usability validation. I enjoy working collaboratively, iterating quickly, and turning complex problems into scalable and intuitive solutions.",
       tabs: {
         exp: "Experience", edu: "Education", skills: "Skills", tools: "Tools",
         labels: { responsibilities: "Responsibilities", achievements: "Achievements", tools: "Tools", extra: "Additional info" },
