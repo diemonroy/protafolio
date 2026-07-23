@@ -7,6 +7,7 @@ import { About } from "@/components/About";
 import { HowIWork } from "@/components/HowIWork";
 import { Quote } from "@/components/Quote";
 import { Footer } from "@/components/Footer";
+import { ParallaxBackdrop } from "@/components/ParallaxBackdrop";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -25,8 +26,10 @@ function Index() {
   return (
     <I18nProvider>
       <div className="min-h-screen relative">
+        <ParallaxBackdrop />
         <Navbar />
-        <main>
+        <main className="relative z-10">
+
           <Hero />
           <Projects />
           <Quote />
