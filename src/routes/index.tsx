@@ -26,8 +26,10 @@ function Index() {
   return (
     <I18nProvider>
       <div className="min-h-screen relative">
+        <ParallaxBackdrop />
         <Navbar />
-        <main>
+        <main className="relative z-10">
+
           <Hero />
           <Projects />
           <Quote />
