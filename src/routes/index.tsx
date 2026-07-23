@@ -7,6 +7,7 @@ import { About } from "@/components/About";
 import { HowIWork } from "@/components/HowIWork";
 import { Quote } from "@/components/Quote";
 import { Footer } from "@/components/Footer";
+import { ParallaxBackdrop } from "@/components/ParallaxBackdrop";
 
 export const Route = createFileRoute("/")({
   component: Index,
