@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
-import profile from "@/assets/profile.png";
+import profileAsset from "@/assets/profile-new.png.asset.json";
+const profile = profileAsset.url;
 import { ChevronDown } from "lucide-react";
 
 type ExpItem = {
@@ -145,7 +146,8 @@ export function About() {
             <p className="text-soft-light text-body-sm uppercase tracking-[0.2em] mb-4">{t.about.eyebrow}</p>
             <h2 className="font-serif text-h2 mb-6">{t.about.title}</h2>
             <p className="text-body-lg text-soft-light mb-4">{t.about.p1}</p>
-            <p className="text-body-lg text-soft-light mb-8">{t.about.p2}</p>
+            <p className="text-body-lg text-soft-light mb-4">{t.about.p2}</p>
+            <p className="text-body-lg text-soft-light mb-8">{t.about.p3}</p>
 
             <div
               className="flex flex-wrap gap-1 rounded-full p-1 w-fit mb-8"
