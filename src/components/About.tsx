@@ -135,7 +135,7 @@ export function About() {
         <div className="grid md:grid-cols-12 gap-12 items-start">
           <div className="md:col-span-5">
             <div
-              className="relative rounded-3xl overflow-hidden w-full max-w-[340px] mx-auto aspect-[4/5]"
+              className="relative rounded-3xl overflow-hidden w-full max-w-[272px] mx-auto aspect-[4/5]"
               style={{ background: "linear-gradient(180deg, rgba(118,121,238,0.18), rgba(247,247,253,0.5))" }}
             >
               <img src={profile} alt="Valentina Hernández" className="w-full h-full object-cover object-center" />
