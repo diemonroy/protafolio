@@ -44,7 +44,7 @@ export function Navbar() {
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="fixed top-4 inset-x-0 z-50 flex justify-center px-4"
+      className="fixed top-4 inset-x-0 z-40 flex justify-center px-4"
     >
       <nav
         className="rounded-full px-3 py-2 flex items-center gap-2 md:gap-4 max-w-[min(960px,100%)] transition-colors duration-300"

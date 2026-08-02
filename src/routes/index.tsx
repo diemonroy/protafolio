@@ -28,8 +28,7 @@ function Index() {
       <div className="min-h-screen relative">
         <ParallaxBackdrop />
         <Navbar />
-        <main className="relative z-10">
-
+        <main className="relative">
           <Hero />
           <Projects />
           <Quote />

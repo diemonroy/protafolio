@@ -1,0 +1,76 @@
+import { ProjectsSectionData } from "@/types/project";
+
+export const projectsEn: ProjectsSectionData = {
+  eyebrow: "Selected work",
+  title: "Recent projects",
+  desc: "A sample of products I've worked on, with focus on research, system and outcome.",
+  more: "See case",
+  items: [
+    {
+      key: "superapp",
+      size: "large",
+      cat: "Fintech · Mobile",
+      title: "Superapp",
+      desc: "Design of a financial app to centralize accounts and simplify money management.",
+      challenge: "Designing a platform where multiple financial services coexist without friction, bringing clarity to a highly complex ecosystem.",
+      role: [
+        "Led user research and interviews to understand real usage contexts.",
+        "Defined information architecture and user flows focused on reducing friction.",
+        "Designed the visual system aligned with the client's brand and developed the product from wireframes to high-fidelity prototype.",
+        "Validated the MVP with users and iterated based on insights.",
+      ],
+      outcome: "Validated MVP that centralized multiple financial services into a single experience, reducing perceived complexity and enabling easier financial management with minimal learning curve.",
+    },
+    {
+      key: "athena",
+      size: "medium",
+      cat: "AI · Enterprise",
+      title: "Athena",
+      desc: "Redesign of an AI-powered platform to improve enterprise process management.",
+      challenge: "Transforming a technically-driven product with no UX foundation into a usable and understandable tool.",
+      role: [
+        "Conducted heuristic evaluation and usability testing to identify core issues.",
+        "Led the redesign of the interaction architecture and built a new, clearer design system.",
+        "Developed UX writing, wireframes, and prototypes.",
+        "Documented design guidelines for development teams.",
+      ],
+      outcome: "End-to-end redesign that improved usability, clarified complex processes, and enhanced decision-making within the platform.",
+    },
+    {
+      key: "drimtim",
+      size: "medium",
+      cat: "HRTech · Web",
+      title: "Drimtim",
+      desc: "Optimization of an ERP platform to improve navigation and operational efficiency.",
+      challenge: "Enhancing a multi-user internal tool while maintaining consistency within an existing design system.",
+      role: [
+        "Extended the design system and designed new flows and sections.",
+        "Developed wireframes and prototypes, collaborating closely with developers to ensure feasibility and consistency.",
+      ],
+      outcome: "Improved navigation and structure, enabling more efficient task execution and a more consistent experience across user roles.",
+    },
+    {
+      key: "cubo",
+      size: "large",
+      cat: "Fintech · B2B SaaS",
+      title: "CUBO",
+      desc: "Design of a B2B platform to centralize and optimize payroll and supplier payments.",
+      challenge: "Simplifying a critical, operational-heavy process while ensuring full traceability and real-time control.",
+      role: [
+        "Contributed to UX design by defining information architecture and user flows.",
+        "Created wireframes and high-fidelity prototypes aligned with the existing design system.",
+        "Participated in user testing sessions and iterated based on findings.",
+        "Documented the experience using user stories and user manuals, working alongside cross-functional teams.",
+      ],
+      outcome: "Optimized experience that improved payment clarity, reduced operational errors, and increased control and traceability for finance teams.",
+    },
+  ],
+  overlay: {
+    close: "Close",
+    challenge: "Challenge",
+    role: "My Role",
+    outcome: "Outcome",
+    confidentialityLabel: "Confidentiality Note",
+    confidentiality: "This portfolio includes projects under non-disclosure agreements. Shown screens represent the design process and do not expose sensitive client data.",
+  },
+};

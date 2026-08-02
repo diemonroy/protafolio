@@ -1,0 +1,15 @@
+{
+  "short_name": "Valentina H.",
+  "name": "Valentina Hernández — Diseñadora de Producto · UX/UI",
+  "icons": [
+    {
+      "src": "/assets/profile-new.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0B0C10",
+  "theme_color": "#7679EE",
+  "display": "standalone"
+}

@@ -1,8 +1,11 @@
 import { useI18n } from "@/lib/i18n";
+import { PortfolioService } from "@/services/portfolioService";
 import { Mail, Linkedin, Phone } from "lucide-react";
 
 export function Footer() {
-  const { t } = useI18n();
+  const { lang } = useI18n();
+  const footerData = PortfolioService.getFooter(lang);
+
   return (
     <footer id="contact" className="section-dark section-pad relative overflow-hidden">
       <div className="container mx-auto">
@@ -15,16 +18,20 @@ export function Footer() {
           }}
         >
           <h2 className="text-h2 mb-3">
-            <span className="font-serif">{t.footer.title}</span>{" "}
-            <span className="font-serif text-gradient-brand">{t.footer.titleAccent}</span>
+            <span className="font-serif">{footerData.title}</span>{" "}
+            <span className="font-serif text-gradient-brand">
+              {footerData.titleAccent}
+            </span>
           </h2>
-          <p className="text-soft-dark text-body-lg max-w-xl mx-auto mb-10">{t.footer.sub}</p>
+          <p className="text-soft-dark text-body-lg max-w-xl mx-auto mb-10">
+            {footerData.sub}
+          </p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
-              href={`mailto:${t.footer.email}`}
+              href={`mailto:${footerData.email}`}
               className="btn-primary inline-flex items-center gap-2 font-medium px-5 py-3 rounded-full"
             >
-              <Mail size={18} /> {t.footer.email}
+              <Mail size={18} /> {footerData.email}
             </a>
             <a
               href="https://www.linkedin.com/in/valentina-hernandez-b/"
@@ -32,18 +39,18 @@ export function Footer() {
               rel="noopener noreferrer"
               className="btn-secondary-dark inline-flex items-center gap-2 px-5 py-3 rounded-full"
             >
-              <Linkedin size={18} /> {t.footer.linkedin}
+              <Linkedin size={18} /> {footerData.linkedin}
             </a>
             <a
-              href="tel:+34641114481"
+              href={`tel:${footerData.phone.replace(/\s+/g, "")}`}
               className="btn-secondary-dark inline-flex items-center gap-2 px-5 py-3 rounded-full"
             >
-              <Phone size={18} /> {t.footer.phone}
+              <Phone size={18} /> {footerData.phone}
             </a>
           </div>
         </div>
         <p className="text-soft-dark text-body-sm text-center mt-10">
-          © {new Date().getFullYear()} Valentina Hernández. {t.footer.rights}
+          © {new Date().getFullYear()} Valentina Hernández. {footerData.rights}
         </p>
       </div>
     </footer>

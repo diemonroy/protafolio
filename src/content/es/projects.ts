@@ -1,0 +1,76 @@
+import { ProjectsSectionData } from "@/types/project";
+
+export const projectsEs: ProjectsSectionData = {
+  eyebrow: "Proyectos seleccionados",
+  title: "Trabajo reciente",
+  desc: "Una muestra de productos en los que he trabajado, con foco en investigación, sistema y resultado.",
+  more: "Ver caso",
+  items: [
+    {
+      key: "superapp",
+      size: "large",
+      cat: "Fintech · Mobile",
+      title: "Superapp",
+      desc: "Diseño de una app financiera para centralizar cuentas, gestionar finanzas y simplificar la toma de decisiones.",
+      challenge: "¿Cómo construir claridad en un ecosistema financiero de alta complejidad? El desafío era diseñar una plataforma donde múltiples servicios convivieran sin fricción, algo que el mercado colombiano aún no tenía.",
+      role: [
+        "Conduje investigación y entrevistas con usuarios para entender el contexto real de uso.",
+        "Definí la arquitectura de información y los flujos de interacción priorizando la reducción de fricción.",
+        "Diseñé el sistema visual alineado a la marca del cliente y llevé el producto de wireframes a prototipo de alta fidelidad.",
+        "Validé el MVP con usuarios reales e iteré a partir de los hallazgos.",
+      ],
+      outcome: "MVP validado con usuarios que permitió centralizar múltiples servicios financieros en una sola experiencia clara y navegable, reduciendo la complejidad percibida y facilitando la gestión financiera mediante una interfaz que reduce la curva de aprendizaje.",
+    },
+    {
+      key: "athena",
+      size: "medium",
+      cat: "AI · Enterprise",
+      title: "Athena",
+      desc: "Rediseño de una plataforma de inteligencia artificial para optimizar la gestión de procesos empresariales.",
+      challenge: "Transformar un producto desarrollado sin criterios de UX en una herramienta comprensible y usable, abordando problemas estructurales de navegación, interacción y entendimiento de los procesos.",
+      role: [
+        "Realicé la evaluación heurística y conduje sesiones de testeo para identificar los problemas de raíz.",
+        "A partir de los hallazgos, rediseñé la arquitectura de interacción completa y construí un nuevo sistema de diseño, más limpio, más guiado.",
+        "Desarrollé el copy UX, los wireframes y los prototipos.",
+        "Documenté los lineamientos visuales y de experiencia para el equipo de desarrollo.",
+      ],
+      outcome: "Rediseño integral que convirtió una herramienta compleja en un sistema más claro y estructurado, mejorando la comprensión de los procesos, la interacción con la inteligencia artificial y la toma de decisiones de los usuarios.",
+    },
+    {
+      key: "drimtim",
+      size: "medium",
+      cat: "HRTech · Web",
+      title: "Drimtim",
+      desc: "Optimización de una plataforma ERP para una empresa de outsourcing y administración de talento humano.",
+      challenge: "Mejorar la experiencia de una herramienta interna utilizada por distintos perfiles, asegurando coherencia en un sistema de diseño existente e integrando nuevas funcionalidades sin generar fricción.",
+      role: [
+        "Apliqué y extendí el sistema de diseño existente, diseñando nuevas secciones y flujos.",
+        "Trabajé en wireframes y prototipos, colaborando estrechamente con desarrollo para asegurar viabilidad técnica y consistencia en la implementación.",
+      ],
+      outcome: "Mejora en la navegación y estructura de la plataforma, permitiendo una ejecución más eficiente de tareas y una experiencia más consistente entre diferentes perfiles de usuario.",
+    },
+    {
+      key: "cubo",
+      size: "large",
+      cat: "Fintech · SaaS B2B",
+      title: "CUBO",
+      desc: "Diseño de una plataforma B2B para centralizar y optimizar la gestión de pagos de nómina y proveedores.",
+      challenge: "Simplificar una operación crítica y altamente operativa, integrando en una sola plataforma la gestión de pagos con trazabilidad completa y control en tiempo real.",
+      role: [
+        "Contribuí al diseño de la experiencia de usuario definiendo arquitectura de información y flujos.",
+        "Desarrollé wireframes y prototipos de alta fidelidad aplicando el sistema de diseño del cliente.",
+        "Participé en sesiones de testeo con usuarios e iteré la solución a partir de los hallazgos.",
+        "Documenté la experiencia mediante historias de usuario y manuales, trabajando en colaboración con equipos multidisciplinarios.",
+      ],
+      outcome: "Experiencia optimizada que mejoró la claridad en la gestión de pagos, redujo errores operativos y aumentó el control y la trazabilidad para los equipos financieros.",
+    },
+  ],
+  overlay: {
+    close: "Cerrar",
+    challenge: "Reto",
+    role: "Mi rol",
+    outcome: "Resultado",
+    confidentialityLabel: "Nota de confidencialidad",
+    confidentiality: "Este portafolio incluye proyectos bajo acuerdos de confidencialidad. Las pantallas mostradas son representativas del proceso y no exponen datos sensibles de los clientes.",
+  },
+};

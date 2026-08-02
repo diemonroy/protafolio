@@ -1,4 +1,5 @@
 import { useI18n } from "@/lib/i18n";
+import { PortfolioService } from "@/services/portfolioService";
 import { motion } from "framer-motion";
 
 const cardClasses = ["work-card-1", "work-card-2", "work-card-3"];
@@ -36,7 +37,9 @@ function OrganicGlow({ color }: { color: string }) {
 }
 
 export function HowIWork() {
-  const { t } = useI18n();
+  const { lang } = useI18n();
+  const howData = PortfolioService.getHow(lang);
+
   return (
     <section id="how" className="section-dark section-pad relative overflow-hidden">
       <div
@@ -50,21 +53,21 @@ export function HowIWork() {
       <div className="container mx-auto relative">
         <div className="max-w-2xl mb-14">
           <p className="text-soft-dark text-body-sm uppercase tracking-[0.2em] mb-4">
-            {t.how.eyebrow}
+            {howData.eyebrow}
           </p>
-          <h2 className="font-serif text-h2">{t.how.title}</h2>
+          <h2 className="font-serif text-h2">{howData.title}</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {t.how.items.map((it: any, i: number) => (
+          {howData.items.map((it, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className={`work-card ${cardClasses[i]}`}
+              className={`work-card ${cardClasses[i] ?? "work-card-1"}`}
             >
-              <OrganicGlow color={glowColors[i]} />
+              <OrganicGlow color={glowColors[i] ?? glowColors[0]} />
               <div>
                 <div className="work-card-num">{String(i + 1).padStart(2, "0")}</div>
               </div>
